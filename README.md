@@ -2,6 +2,9 @@
 
 A modern web-based financial calculator application converted from legacy COBOL programs. This application provides the same financial calculation functionality as the original COBOL programs (COBCALC, COBLOAN, COBVALU) with an interactive web interface.
 
+The COBOL code for this application was copied from: https://www.ibm.com/docs/en/debug-for-zos/16.0.x?topic=mode-example-sample-cobol-program-debugging
+
+
 ## 🎯 Features
 
 - **Loan Payment Calculator**: Calculate monthly payments for loans with specified principal, interest rate, and term
