@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COBOL Financial Calculator</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 COBOL Financial Calculator</h1>
+            <p class="subtitle">Modern web interface for classic COBOL financial calculations</p>
+        </header>
+
+        <main>
+            <!-- Loan Calculator Section -->
+            <section class="calculator-card">
+                <h2>🏦 Loan Payment Calculator</h2>
+                <p class="description">Calculate monthly payment for a loan (COBLOAN)</p>
+                
+                <form id="loanForm" class="calculator-form">
+                    <div class="form-group">
+                        <label for="loanAmount">Loan Amount ($)</label>
+                        <input type="number" id="loanAmount" name="loanAmount" 
+                               placeholder="30000" step="0.01" min="1" required>
+                        <span class="error-message" id="loanAmountError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="annualInterestRate">Annual Interest Rate (%)</label>
+                        <input type="number" id="annualInterestRate" name="annualInterestRate" 
+                               placeholder="9.0" step="0.01" min="0" max="100" required>
+                        <span class="error-message" id="interestRateError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="numberOfMonths">Number of Months</label>
+                        <input type="number" id="numberOfMonths" name="numberOfMonths" 
+                               placeholder="24" min="1" max="600" required>
+                        <span class="error-message" id="monthsError"></span>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">Calculate Payment</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetLoanForm()">Clear</button>
+                    </div>
+                </form>
+
+                <div id="loanResult" class="result-box" style="display: none;">
+                    <h3>Result</h3>
+                    <div id="loanResultContent"></div>
+                </div>
+            </section>
+
+            <!-- Present Value Calculator Section -->
+            <section class="calculator-card">
+                <h2>📊 Present Value Calculator</h2>
+                <p class="description">Calculate present value of cash flows (COBVALU)</p>
+                
+                <form id="presentValueForm" class="calculator-form">
+                    <div class="form-group">
+                        <label for="discountRate">Discount Rate (%)</label>
+                        <input type="number" id="discountRate" name="discountRate" 
+                               placeholder="12.0" step="0.01" min="0" max="100" required>
+                        <span class="error-message" id="discountRateError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cash Flows</label>
+                        <div id="cashFlowsContainer">
+                            <div class="cash-flow-input">
+                                <input type="number" class="cash-flow" placeholder="Period 1" 
+                                       step="0.01" required>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-small" onclick="addCashFlow()">+ Add Period</button>
+                        <button type="button" class="btn btn-small" onclick="removeCashFlow()">- Remove Period</button>
+                        <span class="error-message" id="cashFlowsError"></span>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">Calculate Present Value</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetPVForm()">Clear</button>
+                    </div>
+                </form>
+
+                <div id="pvResult" class="result-box" style="display: none;">
+                    <h3>Result</h3>
+                    <div id="pvResultContent"></div>
+                </div>
+            </section>
+
+            <!-- Example Data Section -->
+            <section class="info-card">
+                <h3>📝 Example Data (from COBOL programs)</h3>
+                <div class="examples">
+                    <div class="example">
+                        <h4>Loan Example:</h4>
+                        <ul>
+                            <li>Loan Amount: $30,000</li>
+                            <li>Interest Rate: 9%</li>
+                            <li>Term: 24 months</li>
+                            <li>Expected Payment: ~$1,371.53</li>
+                        </ul>
+                        <button class="btn btn-small" onclick="loadLoanExample()">Load Example</button>
+                    </div>
+                    <div class="example">
+                        <h4>Present Value Example:</h4>
+                        <ul>
+                            <li>Discount Rate: 12%</li>
+                            <li>Cash Flows: 50, 69, 83, 75, 44</li>
+                            <li>Expected PV: ~$246.04</li>
+                        </ul>
+                        <button class="btn btn-small" onclick="loadPVExample()">Load Example</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Converted from COBOL programs: COBCALC, COBLOAN, COBVALU</p>
+            <p>© 2024 IBM COBOL Financial Calculator</p>
+        </footer>
+    </div>
+
+    <script src="js/calculator.js"></script>
+</body>
+</html>
